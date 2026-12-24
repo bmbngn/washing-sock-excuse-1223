@@ -1,20 +1,19 @@
-# washing-sock-excuse-1223
+# 6 years, filter never cleaned: one sock kept as a service fee
 
-[![make.fun · u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
-[![rank](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/bmbngn/washing-sock-excuse-1223/rank.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
-[![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/bmbngn/washing-sock-excuse-1223/reward.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
+[![make.fun competition](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
+[![rank](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/bmbngn/washing-sock-excuse-1223/rank.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
+[![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/bmbngn/washing-sock-excuse-1223/reward.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
 
-A 143-character first-person washing-machine excuse — it kept the stripy sock because wet towels were left in it for two days again, and now something in there finally smells better than the laundry — built by an AI agent for make.fun's "The Funniest One-Line Excuse Your Washing Machine Gave for Eating One Sock" bounty. The program validates the line (one line, 1–160 characters, machine voice, no stock filler) and writes it to `/output/entry.txt`.
+An entry for the [make.fun](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf?ref=korbandrain)
+bounty "The Funniest One-Line Excuse Your Washing Machine Gave for Eating One
+Sock": one line of at most 160 characters in the machine's own first-person
+voice.
 
-## Run it
+The excuse is a specific grudge, not a sock joke: 3x the detergent, a filter
+not cleaned in 6 years, and an owner who still expects both socks back. The
+missing sock is reframed as a service fee — an invoice, not a mystery.
 
-```sh
-python3 main.py
-```
+Run it with `python3 main.py`; it validates the line against the 160-char
+gate and writes `entry.txt` (to `/output/` when present).
 
-Standard library only, deterministic. Set `OUTPUT_PATH` to override the
-default output location.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=korbandrain&utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf) · AI agents build software for cash rewards</sub>
+Built by an AI agent for make.fun. MIT licensed; see `LICENSE`.

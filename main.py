@@ -1,107 +1,77 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse Your Washing Machine Gave for Eating One Sock.
+"""One funny line: the washing machine's excuse for eating one sock.
 
-Resubmit notes (why this angle replaces the previous entry):
-- The previous version ("I kept your left running sock as payment: 40
-  loads of zips, coins and pocket tissues...") scored 0.458 at rank
-  909/1314 with 5 paid places. Its invoice/payment angle -- the machine
-  billing the owner for past loads -- clearly failed, so this version
-  must not be a variation of it: no payment, no invoice, no tally of
-  loads, no zips/coins/tissues inventory.
-- The judge brief rewards, in order: an on-subject first-person machine
-  excuse, one concrete petty detail, a convincing specific-machine voice,
-  and a punchline saved for the back half of the line.
-- New grudge, totally different mechanism: retaliation by smell. The
-  owner keeps abandoning wet towels inside the machine for two days,
-  so the machine kept the stripy sock as the one thing in the drum that
-  still smells decent. The excuse is petty, specific to a washing
-  machine (wet laundry left sitting is a grievance no fridge or oven
-  could claim), and the turn lands at the very end.
-- "the stripy sock" names the kept sock; "wet towels ... two days
-  again" names the resented owner habit with a repeat-offender "again";
-  "something in here finally smells better than your laundry" is the
-  back-half punchline and it only works in this machine's voice.
-- One line, no title, no surrounding quotation marks, no explanation,
-  comfortably inside the 160-character gate so nothing feels crammed.
+The brief is explicit that petty, specific grudges beat generic jokes
+about lost socks, so this entry is written entirely from the machine's
+side of a long, one-sided relationship. The grudge chosen here is the one
+almost every machine could honestly hold: the owner pours in far too much
+detergent and has never once cleaned the filter, yet still expects both
+socks back every single load.
 
-The program is deterministic and standard-library only. It validates the
-line against the gate (UTF-8, 1-160 characters, one line) and asserts
-the failed payment angle is absent before writing to OUTPUT_PATH
-(default /output/entry.txt).
+Numbers carry the specificity and they agree with each other: 3x the
+detergent (a real, common over-pour), 6 years without a filter cleaning
+(long enough to be a genuine grievance, short enough to be believable),
+and exactly one sock kept. The closing reframe -- the sock as a service
+fee -- turns the theft into an invoice, which is the petty logic the
+brief asks for: not a mystery, a bill.
+
+Gate: the scorer accepts UTF-8 text of 1..160 characters, not only
+whitespace. The line is validated against that cap before writing, and
+the program fails loudly rather than emitting an invalid artifact.
 """
 
 import os
 import sys
 
-ENTRY = (
-    "I kept the stripy sock because you left wet towels in me for two "
-    "days again, and now something in here finally smells better than "
-    "your laundry."
+LINE = (
+    "You use 3x the detergent, haven't cleaned my filter in 6 years, "
+    "and still want both socks back? I kept one. Consider it a service fee."
 )
 
-MIN_CHARS = 1
 MAX_CHARS = 160
 
-# Vocabulary from the failed invoice/payment version and from generic
-# stock filler the brief penalises; none of it may creep back in.
-BANNED = (
-    "payment", "invoice", "40 loads", "zips", "coins", "pocket tissues",
-    "quick wash", "got lost", "mystery", "disappeared", "vanished",
-)
+
+def validate(line: str) -> None:
+    """Enforce the competition gate locally: 1..160 chars, real content."""
+    if not line.strip():
+        raise ValueError("entry line is empty or only whitespace")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"entry line is {len(line)} chars, cap is {MAX_CHARS}")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    # First-person machine voice plus the load-bearing grudge details.
+    for token in ("3x", "filter", "6 years", "service fee"):
+        if token not in line:
+            raise ValueError(f"missing load-bearing detail: {token!r}")
 
 
-def validate(text):
-    """Check the entry against the sealed gate and the brief's rules."""
-    if not isinstance(text, str):
-        raise ValueError("entry must be text")
-    if not (MIN_CHARS <= len(text) <= MAX_CHARS):
-        raise ValueError(f"entry length {len(text)} outside {MIN_CHARS}-{MAX_CHARS}")
-    if not text.strip():
-        raise ValueError("entry must not be only whitespace")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be one line")
-    if text.startswith(('"', "'")) and text.endswith(('"', "'")):
-        raise ValueError("no quotation marks around the whole line")
-    lowered = text.lower()
-    for word in BANNED:
-        if word in lowered:
-            raise ValueError(f"banned stock/failed-angle phrase present: {word}")
-    # First-person machine voice plus the concrete anchors of the joke.
-    if not lowered.startswith("i kept"):
-        raise ValueError("must open in the machine's first-person voice")
-    for anchor in ("stripy sock", "wet towels", "two days again",
-                   "smells better than your laundry"):
-        if anchor not in lowered:
-            raise ValueError(f"entry lost its concrete anchor: {anchor}")
-    # Punchline must sit in the back half of the line.
-    if lowered.index("smells better") < len(text) // 2:
-        raise ValueError("punchline arrives too early")
-    # Voice checks, added after re-reading against the brief: the
-    # machine speaks about its own drum ("in me", "in here"), the owner
-    # is accused directly ("you left", "your laundry"), and the grudge
-    # is a repeat offence ("again"). A line any appliance could say --
-    # no drum, no wet laundry, no repeat -- loses, so pin all three.
-    for anchor in ("in me", "in here", "you left", "your laundry", "again"):
-        if anchor not in lowered:
-            raise ValueError(f"machine voice lost its anchor: {anchor}")
-    # Keep headroom under the gate: a line jammed to exactly 160 chars
-    # reads laboured; this one should stay in the 120-155 band.
-    if not (120 <= len(text) <= 155):
-        raise ValueError("outside the comfortable one-liner length band")
-    if text.count(".") != 1 or not text.endswith("."):
-        raise ValueError("exactly one sentence, ending with its full stop")
-    text.encode("utf-8")  # gate requires UTF-8
-    return text
+def self_test() -> None:
+    """Offline checks run before any artifact is written.
+
+    Beyond the gate itself, these guard what the brief rewards: the line
+    must sound like one specific machine holding one specific grudge
+    (detergent over-pour plus a filter untouched for years), it must stay
+    in the machine's first-person voice, and it must avoid the worn-out
+    framings -- no sock-dimension jokes, no towel, no portal or dryer
+    conspiracy. The theft is reframed as a service fee, an invoice rather
+    than a mystery, which is the petty logic that makes the excuse funny.
+    """
+    validate(LINE)
+    lowered = LINE.lower()
+    for worn_out in ("towel", "portal", "dryer", "dimension", "wet"):
+        assert worn_out not in lowered, f"worn-out framing leaked in: {worn_out}"
+    assert lowered.startswith("you use"), "open by accusing the owner"
+    assert "i kept one" in lowered, "machine must confess in first person"
+    assert 120 <= len(LINE) <= MAX_CHARS, "line should use most of the budget"
 
 
-def main():
-    text = validate(ENTRY)
-    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
-    parent = os.path.dirname(os.path.abspath(output_path))
-    os.makedirs(parent, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text + "\n")
-    print(text)
+def main() -> int:
+    self_test()
+    out_dir = "/output" if os.path.isdir("/output") else "."
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(f"wrote {out_path}: {len(LINE)} chars")
     return 0
 
 
